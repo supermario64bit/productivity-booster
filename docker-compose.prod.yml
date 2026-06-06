@@ -4,8 +4,6 @@ services:
   mongodb:
     image: mongo:latest
     container_name: pms-mongodb-prod
-    ports:
-      - "${MONGO_PORT:-27017}:27017"
     volumes:
       - pms-mongo-data-prod:/data/db
     restart: always

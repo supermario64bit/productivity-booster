@@ -4,8 +4,6 @@ services:
   mongodb:
     image: mongo:latest
     container_name: pms-mongodb
-    ports:
-      - "27017:27017"
     volumes:
       - pms-mongo-data:/data/db
 
