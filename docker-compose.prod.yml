@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: pms-mongodb-prod
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - pms-mongo-data-prod:/data/db
+    restart: always
+
+  backend:
+    image: supermario64bit/pms-backend:${TAG:-latest}
+    container_name: pms-backend-prod
+    ports:
+      - "${BACKEND_PORT:-5001}:5001"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/pms
+      - PORT=5001
+    depends_on:
+      - mongodb
+    restart: always
+
+  frontend:
+    image: supermario64bit/pms-frontend:${TAG:-latest}
+    container_name: pms-frontend-prod
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  pms-mongo-data-prod:
